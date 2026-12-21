@@ -1,0 +1,23 @@
+$ErrorActionPreference='Stop'
+Add-Type -AssemblyName PresentationCore
+Add-Type -AssemblyName PresentationFramework
+$b=[System.Windows.Media.DrawingVisual]::new()
+$c=$b.RenderOpen()
+$brush=[System.Windows.Media.BrushConverter]::new()
+$c.DrawRoundedRectangle($brush.ConvertFromString('#315DE8'),$null,[System.Windows.Rect]::new(0,0,64,64),15,15)
+$c.DrawGeometry($brush.ConvertFromString('#FFAC75'),$null,[System.Windows.Media.Geometry]::Parse('M10,40 L32,51 54,40 54,47 32,58 10,47 Z'))
+$c.DrawGeometry($brush.ConvertFromString('#ADC9FF'),$null,[System.Windows.Media.Geometry]::Parse('M10,29 L32,40 54,29 54,36 32,47 10,36 Z'))
+$c.DrawGeometry([System.Windows.Media.Brushes]::White,$null,[System.Windows.Media.Geometry]::Parse('M9,21 L32,9 55,21 32,33 Z'))
+$c.Close()
+$r=[System.Windows.Media.Imaging.RenderTargetBitmap]::new(256,256,384,384,[System.Windows.Media.PixelFormats]::Pbgra32)
+$r.Render($b)
+$enc=[System.Windows.Media.Imaging.PngBitmapEncoder]::new()
+$enc.Frames.Add([System.Windows.Media.Imaging.BitmapFrame]::Create($r))
+$ms=[IO.MemoryStream]::new()
+$enc.Save($ms)
+$ico=[IO.BinaryWriter]::new([IO.File]::Create((Join-Path $PSScriptRoot 'app.ico')))
+$ico.Write([byte[]](0,0,1,0,1,0,0,0,0,0,1,0,32,0))
+$ico.Write([int]$ms.Length)
+$ico.Write([int]22)
+$ico.Write($ms.ToArray())
+$ico.Close()

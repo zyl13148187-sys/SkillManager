@@ -1,0 +1,130 @@
+0
+csharp|使用 C# 编写和重构代码，检查异步流程、空值处理与资源释放。
+dev-expert|从需求拆解到代码开发、重构和性能测试，协助完成软件项目。
+code-review-and-quality|检查代码缺陷、可维护性与测试覆盖，按影响给出修改建议。
+property-based-testing|通过生成输入验证程序应满足的性质，发现边界问题并缩小失败样例。
+systematic-debugging|复现故障、收集证据、定位根因并验证修复结果。
+superpowers|组织软件开发流程，覆盖需求澄清、实施计划、测试驱动开发和评审。
+cli-anything|为桌面软件创建命令行控制工具，并验证各项操作。
+replica-architect|分析产品功能边界，规划模块划分、技术选型和系统架构。
+replica-backend|设计和实现服务端接口、数据存储及业务逻辑。
+replica-build|组织应用构建，整合页面、组件与数据交互。
+replica-deploy|配置应用部署环境并检查发布结果。
+replica-test|设计测试场景，验证产品功能和用户操作流程。
+replica-recon|梳理参考产品的功能、页面结构和关键操作路径。
+replica-diff|对比实现效果与参考产品，标记视觉和交互差异。
+requirements-writing|将需求整理为范围明确、可验证的规格和验收条件。
+reverse-engineer-anything|分析本地程序及文件结构，辅助理解软件行为与接口。
+rea-local-routing|按文件格式和目标选择本地分析工具，管理分析会话。
+1
+frontend-design|设计并实现网页、数据看板及交互组件，调整布局和视觉层次。
+ui-ux-pro-max|根据产品场景检索界面风格、配色和排版建议，检查交互与无障碍体验。
+web-design-engineer|设计并实现响应式网页，优化视觉表现和不同尺寸下的布局。
+replica-design|将产品视觉要求转为页面布局、交互规范和组件样式。
+replica-brand|梳理品牌定位和视觉语言，统一颜色、字体与图形风格。
+sites|创建、修改和发布支持交互的网站。
+sites-remix|在已有站点基础上调整内容、样式与功能。
+visualize|把信息和数据制作成可阅读、可交互的可视化内容。
+imagegen|按文字描述生成图片，或对已有图片进行编辑。
+create-pet|创建桌面动画宠物的外观和动作素材。
+update-pet|修改现有桌面宠物的外观与动画。
+pets|查看、选择和管理桌面宠物。
+video-understanding|解析视频中的画面、声音和事件，按时间段提取内容。
+2
+docx|创建、读取和修改 Word 文档，处理段落、表格及页面样式。
+documents|编写与编辑文档，渲染页面并检查版式。
+docx-toolkit|批量处理 Word 文档内容、样式、图片和表格。
+word-docx|制作结构化 Word 文档，调整标题、段落和页面格式。
+minimax-docx|生成并排版 Word 文档，处理结构、样式和图文内容。
+workbuddy-docx|制作和美化 Word 文档，优化封面、标题和整体版面。
+md2docx|将 Markdown 标题、列表和表格转换为 Word 文档。
+pptx|制作和修改演示文稿，处理幻灯片内容、图形与布局。
+pptx-generator|根据主题和大纲生成 PowerPoint 幻灯片。
+presentations|设计、编辑和渲染演示文稿，检查页面视觉效果。
+pdf|读取、生成和编辑 PDF 文件，提取文字并检查页面显示效果。
+minimax-pdf|创建和排版 PDF 文档，处理图文与页面布局。
+pdfkit-py|处理已有 PDF，支持分拆合并、文字识别、水印与格式转换。
+pdf-bilingual-translation|翻译 PDF 内容并制作便于原文对照的双语版本。
+pdf-image-text-extractor|从扫描件、PDF 和图片中识别文字，提取可编辑内容。
+xlsx|创建和修改 Excel 表格，处理公式、数据和样式。
+minimax-xlsx|编制 Excel 工作簿，设置表格格式与计算公式。
+spreadsheets|制作和检查电子表格，处理公式、图表和数据分析。
+excel-live-control|连接运行中的 Excel，读取或修改打开的工作簿。
+humanizer|检查文本中的生硬表达，改写为自然、连贯的语言。
+bidding-tech-solution-writer|依据招标要求编制技术方案，组织响应条款和交付内容。
+template-creator|从样本中提取可重复使用的文档、表格或演示模板。
+write-page|创建并编写协作页面，组织正文和结构。
+page-comments|查看、添加和处理协作页面中的评论。
+maintain-space|维护协作空间中的页面内容和组织结构。
+organize-space|整理协作空间的目录、页面和访问路径。
+manage-schedules|在协作空间中管理计划与定期执行的任务。
+3
+sympy|用符号数学推导公式、求解方程，并进行代数化简和验证。
+geospatial-python|用 Python 分析地理数据，处理坐标转换和空间关系。
+threejs-skills|用 Three.js 构建三维场景，处理材质、灯光、相机和动画。
+data-query|用 SQL 查询 CSV、JSON、Parquet 和 Excel，汇总并检查数据。
+4
+skill-creator|创建或改进技能，组织使用说明、脚本和辅助资源。
+skill-installer|列出可安装技能，按仓库地址或路径安装指定技能。
+skill-create|将操作流程整理为可重复调用的技能文件。
+skill-check|审查与优化已有技能，改进触发条件和操作说明。
+skill-vetter|安装前检查技能的权限、代码及潜在风险。
+find-skills|搜索现有技能，匹配任务需求并提供安装途径。
+openai-docs|查询 OpenAI 官方文档，解释产品配置、功能和 API 用法。
+ai-agent-tool-routing|设计智能体工具注册与调用规则，说明参数和选用条件。
+token-efficient-task-router|根据任务复杂度选择处理方式，控制上下文和计算开销。
+self-improving-agent|记录错误、纠正和经验，整理可复用的改进建议。
+plugin-management|发现和管理插件，检查连接与安装状态。
+create-plugin|创建插件结构、配置文件及配套技能。
+update-plugin|修改现有插件的功能、配置和发布内容。
+prepare-plugin-submission|检查插件提交材料并准备发布所需信息。
+review-agent|评估智能体行为和工作结果，查找配置及执行问题。
+match-settings-to-the-task|根据任务特点选择合适的工作设置。
+create-statusline|配置命令行状态栏，显示工作状态信息。
+5
+ctx-doctor|诊断 Context Mode 环境、依赖和索引数据库状态。
+ctx-stats|统计 Context Mode 的内容压缩和上下文节省情况。
+ctx-upgrade|升级 Context Mode 并检查运行配置。
+agent-desktop|操作桌面应用和窗口，自动执行界面任务。
+computer-use|读取并操作电脑界面或浏览器，完成交互任务。
+cloud-desktop|在云端桌面查看和操作图形应用。
+cloud-environment-runtime|使用云端工作环境的运行工具和文件资源。
+runtime|管理云端执行环境和项目运行资源。
+web-access|检索网页并提取在线资料，协助查找和核验信息。
+preflight-no-false-start|开始任务前检查输入、依赖和执行条件，识别真实阻碍。
+delivery-no-pseudoblock|交付前核对任务完成度，查找仍可继续执行的步骤。
+project-handoff|整理项目状态、文件位置和后续工作，生成交接说明。
+starter-workflow|演示如何建立并运行一套起步工作流程。
+6
+deep-thinking|分解复杂问题，比较假设、证据与备选方案。
+grill-me|通过连续追问澄清决策依据、约束条件和潜在漏洞。
+cangjie|整理人物或领域的思考方法，将其提炼为可调用的分析视角。
+adler-perspective|从阿德勒心理学角度分析动机、人际关系与个人选择。
+paul-graham-perspective|从创业者视角分析产品、增长和初创企业决策。
+replica-entrepreneur|从商业角度评估产品机会、目标用户和实施路径。
+replica-launch|规划产品上线步骤、发布内容和推广准备。
+plan|梳理任务目标、约束和实施步骤，制定可执行的计划。
+beike-assistant|辅助查询房源、小区及租售资料，整理看房需求。
+ctrip-wendao|查询交通和酒店，规划行程、景点与旅行安排。
+kouzi-buddy-points|提醒 WorkBuddy 积分签到，跟踪连续打卡和补登情况。
+7
+artifact-template-analytics-dashboard|提供数据分析看板模板，用于统一内容结构和版式。
+artifact-template-business-review|提供业务回顾模板，用于统一内容结构和版式。
+artifact-template-design-report|提供设计报告模板，用于统一内容结构和版式。
+artifact-template-experiment-analysis|提供实验分析模板，用于统一内容结构和版式。
+artifact-template-financial-budget|提供财务预算模板，用于统一内容结构和版式。
+artifact-template-investment-committee-memo|提供投资委员会备忘录模板，用于统一内容结构和版式。
+artifact-template-legal-memorandum|提供法律备忘录模板，用于统一内容结构和版式。
+artifact-template-market-trends-report|提供市场趋势报告模板，用于统一内容结构和版式。
+artifact-template-minimal-letterhead|提供极简信笺模板，用于统一内容结构和版式。
+artifact-template-operating-calendar|提供运营日历模板，用于统一内容结构和版式。
+artifact-template-operating-review|提供运营复盘模板，用于统一内容结构和版式。
+artifact-template-project-kickoff|提供项目启动会模板，用于统一内容结构和版式。
+artifact-template-project-tracker|提供项目进度跟踪模板，用于统一内容结构和版式。
+artifact-template-sales-pipeline|提供销售机会跟踪模板，用于统一内容结构和版式。
+artifact-template-simple-dark-mode|提供简洁深色主题模板，用于统一内容结构和版式。
+artifact-template-simple-light-mode|提供简洁浅色主题模板，用于统一内容结构和版式。
+artifact-template-strategy-memorandum|提供战略备忘录模板，用于统一内容结构和版式。
+artifact-template-system-design|提供系统设计模板，用于统一内容结构和版式。
+artifact-template-team-alignment|提供团队目标沟通模板，用于统一内容结构和版式。
+artifact-template-three-statement-forecast|提供财务三表预测模板，用于统一内容结构和版式。

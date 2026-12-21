@@ -1,0 +1,850 @@
+[
+ {
+  "Name": "aspnet-core",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/aspnet-core",
+  "Cat": 0,
+  "Zh": "构建和维护 ASP.NET Core 服务",
+  "En": "Build, review, refactor, or architect ASP.NET Core web applications using current official guidance for .NET web development. Use when working on Blazor Web Apps, Razor Pages, MVC, Minimal APIs, controller-based Web APIs, SignalR, gRPC, middleware, d"
+ },
+ {
+  "Name": "chatgpt-apps",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/chatgpt-apps",
+  "Cat": 4,
+  "Zh": "创建可交互的 ChatGPT 应用",
+  "En": "Build, scaffold, refactor, and troubleshoot ChatGPT Apps SDK applications that combine an MCP server and widget UI. Use when Codex needs to design tools, register UI resources, wire the MCP Apps bridge or ChatGPT compatibility APIs, apply Apps SDK me"
+ },
+ {
+  "Name": "cli-creator",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/cli-creator",
+  "Cat": 0,
+  "Zh": "设计命令行工具及其参数",
+  "En": "Build a composable CLI for Codex from API docs, an OpenAPI spec, existing curl examples, an SDK, a web app, an admin tool, or a local script. Use when the user wants Codex to create a command-line tool that can run from any repo, expose composable re"
+ },
+ {
+  "Name": "cloudflare-deploy",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/cloudflare-deploy",
+  "Cat": 5,
+  "Zh": "将应用部署至 Cloudflare",
+  "En": "Deploy applications and infrastructure to Cloudflare using Workers, Pages, and related platform services. Use when the user asks to deploy, host, publish, or set up a project on Cloudflare."
+ },
+ {
+  "Name": "define-goal",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/define-goal",
+  "Cat": 6,
+  "Zh": "梳理目标、范围和完成条件",
+  "En": "Help the user define a concrete, measurable goal before starting work, especially when they ask to use the goal tool, create a goal, set an objective, clarify success criteria, or turn a fuzzy intention into a quantitative outcome. Use this skill for"
+ },
+ {
+  "Name": "figma-code-connect-components",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma-code-connect-components",
+  "Cat": 1,
+  "Zh": "关联 Figma 组件与实现代码",
+  "En": "Connects Figma design components to code components using Code Connect mapping tools. Use when user says \"code connect\", \"connect this component to code\", \"map this component\", \"link component to code\", \"create code connect mapping\", or wants to esta"
+ },
+ {
+  "Name": "figma-create-design-system-rules",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma-create-design-system-rules",
+  "Cat": 1,
+  "Zh": "整理设计系统的实现规范",
+  "En": "Generates custom design system rules for the user's codebase. Use when user says \"create design system rules\", \"generate rules for my project\", \"set up design rules\", \"customize design system guidelines\", or wants to establish project-specific conven"
+ },
+ {
+  "Name": "figma-create-new-file",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma-create-new-file",
+  "Cat": 1,
+  "Zh": "新建 Figma 设计文件",
+  "En": "Create a new blank Figma file. Use when the user wants to create a new Figma design or FigJam file, or when you need a new file before calling use_figma. Handles plan resolution via whoami if needed. Usage — /figma-create-new-file [editorType] [fileN"
+ },
+ {
+  "Name": "figma-generate-design",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma-generate-design",
+  "Cat": 1,
+  "Zh": "生成 Figma 页面设计",
+  "En": "Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create in Figma from code', 'push page to Figma', 'take this app/page and build it in Fi"
+ },
+ {
+  "Name": "figma-generate-library",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma-generate-library",
+  "Cat": 1,
+  "Zh": "生成可复用的设计组件库",
+  "En": "Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document foundations, or reconcile gaps between code and Fi"
+ },
+ {
+  "Name": "figma-implement-design",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma-implement-design",
+  "Cat": 1,
+  "Zh": "将设计稿实现为前端界面",
+  "En": "Translates Figma designs into production-ready application code with 1:1 visual fidelity. Use when implementing UI code from Figma files, when user mentions \"implement design\", \"generate code\", \"implement component\", provides Figma URLs, or asks to b"
+ },
+ {
+  "Name": "figma-use",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma-use",
+  "Cat": 1,
+  "Zh": "在 Figma 中处理设计任务",
+  "En": "**MANDATORY prerequisite** — you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping it causes common, hard-to-debug failures. Trigger whenever the user wants to perfor"
+ },
+ {
+  "Name": "figma",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/figma",
+  "Cat": 1,
+  "Zh": "读取设计上下文及素材",
+  "En": "Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production code. Trigger when a task involves Figma URLs, node IDs, design-to-code implementation, or Figma MCP setup a"
+ },
+ {
+  "Name": "gh-address-comments",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/gh-address-comments",
+  "Cat": 0,
+  "Zh": "处理 GitHub 代码评审意见",
+  "En": "Help address review/issue comments on the open GitHub PR for the current branch using gh CLI; verify gh auth first and prompt the user to authenticate if not logged in."
+ },
+ {
+  "Name": "gh-fix-ci",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/gh-fix-ci",
+  "Cat": 0,
+  "Zh": "排查持续集成失败原因",
+  "En": "Use when a user asks to debug or fix failing GitHub PR checks that run in GitHub Actions; use `gh` to inspect checks and logs, summarize failure context, draft a fix plan, and implement only after explicit approval. Treat external providers (for exam"
+ },
+ {
+  "Name": "hatch-pet",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/hatch-pet",
+  "Cat": 1,
+  "Zh": "设计桌面宠物及动作",
+  "En": "Create, repair, validate, visually QA, and package Codex-compatible animated pets and pet spritesheets from character art, generated images, company or prospect brand cues, or visual references. Use when a user wants a lightweight-worker Codex pet wo"
+ },
+ {
+  "Name": "jupyter-notebook",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/jupyter-notebook",
+  "Cat": 3,
+  "Zh": "创建用于数据分析和可视化的笔记本",
+  "En": "Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templates and run the helper script `new_notebook.py` to generate a clean starting notebook."
+ },
+ {
+  "Name": "linear",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/linear",
+  "Cat": 5,
+  "Zh": "整理项目与问题追踪记录",
+  "En": "Manage issues, projects & team workflows in Linear. Use when the user wants to read, create or updates tickets in Linear."
+ },
+ {
+  "Name": "migrate-to-codex",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/migrate-to-codex",
+  "Cat": 4,
+  "Zh": "迁移已有的智能体工作配置",
+  "En": "Migrate supported instruction files, skills, agents, and MCP config into Codex project and global files."
+ },
+ {
+  "Name": "netlify-deploy",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/netlify-deploy",
+  "Cat": 5,
+  "Zh": "发布网站到 Netlify",
+  "En": "Deploy web projects to Netlify using the Netlify CLI (`npx netlify`). Use when the user asks to deploy, host, publish, or link a site/repo on Netlify, including preview and production deploys."
+ },
+ {
+  "Name": "notion-knowledge-capture",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/notion-knowledge-capture",
+  "Cat": 2,
+  "Zh": "把零散资料整理为知识库",
+  "En": "Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs with proper linking."
+ },
+ {
+  "Name": "notion-meeting-intelligence",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/notion-meeting-intelligence",
+  "Cat": 2,
+  "Zh": "基于已有资料准备会议内容",
+  "En": "Prepare meeting materials with Notion context and Codex research; use when gathering context, drafting agendas/pre-reads, and tailoring materials to attendees."
+ },
+ {
+  "Name": "notion-research-documentation",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/notion-research-documentation",
+  "Cat": 2,
+  "Zh": "汇总研究资料并编写文档",
+  "En": "Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, comparisons, or reports with citations."
+ },
+ {
+  "Name": "notion-spec-to-implementation",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/notion-spec-to-implementation",
+  "Cat": 0,
+  "Zh": "把需求文档拆成开发任务",
+  "En": "Turn Notion specs into implementation plans, tasks, and progress tracking; use when implementing PRDs/feature specs and creating Notion plans + tasks from them."
+ },
+ {
+  "Name": "openai-docs",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/openai-docs",
+  "Cat": 4,
+  "Zh": "查询 OpenAI 产品及接口说明",
+  "En": "Use when the user asks how to build with OpenAI products or APIs, asks about Codex itself or choosing Codex surfaces, needs up-to-date official documentation with citations, help choosing the latest model for a use case, or model upgrade and prompt-u"
+ },
+ {
+  "Name": "pdf",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/pdf",
+  "Cat": 2,
+  "Zh": "制作、解析并检查 PDF 版式",
+  "En": "Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) and use Python tools such as `reportlab`, `pdfplumber`, and `pypdf` for generation and extraction."
+ },
+ {
+  "Name": "playwright-interactive",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/playwright-interactive",
+  "Cat": 0,
+  "Zh": "交互式调试网页和界面",
+  "En": "Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging."
+ },
+ {
+  "Name": "playwright",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/playwright",
+  "Cat": 5,
+  "Zh": "自动操作浏览器并核对页面",
+  "En": "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrapper script."
+ },
+ {
+  "Name": "render-deploy",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/render-deploy",
+  "Cat": 5,
+  "Zh": "将应用部署到 Render",
+  "En": "Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their application on Render's cloud platform."
+ },
+ {
+  "Name": "screenshot",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/screenshot",
+  "Cat": 5,
+  "Zh": "截取桌面窗口或指定区域",
+  "En": "Use when the user explicitly asks for a desktop or system screenshot (full screen, specific app or window, or a pixel region), or when tool-specific capture capabilities are unavailable and an OS-level capture is needed."
+ },
+ {
+  "Name": "security-best-practices",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/security-best-practices",
+  "Cat": 0,
+  "Zh": "核对项目的安全开发实践",
+  "En": "Perform language and framework specific security best-practice reviews and suggest improvements. Trigger only when the user explicitly requests security best practices guidance, a security review/report, or secure-by-default coding help. Trigger only"
+ },
+ {
+  "Name": "security-ownership-map",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/security-ownership-map",
+  "Cat": 0,
+  "Zh": "梳理代码维护责任与覆盖范围",
+  "En": "Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases and visualization. Trigger only when the user explicitly wants a security-orien"
+ },
+ {
+  "Name": "security-threat-model",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/security-threat-model",
+  "Cat": 0,
+  "Zh": "梳理信任边界和防护策略",
+  "En": "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or pa"
+ },
+ {
+  "Name": "sentry",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/sentry",
+  "Cat": 0,
+  "Zh": "查看 Sentry 错误和告警摘要",
+  "En": "Use when the user asks to inspect Sentry issues or events, summarize recent production errors, or pull basic Sentry health data via the Sentry CLI; perform read-only queries using the `sentry` command."
+ },
+ {
+  "Name": "speech",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/speech",
+  "Cat": 1,
+  "Zh": "将文字转换为语音",
+  "En": "Use when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation via the OpenAI Audio API; run the bundled CLI (`scripts/text_to_speech.py`) with built-in voices and require `OPENAI_API_"
+ },
+ {
+  "Name": "transcribe",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/transcribe",
+  "Cat": 1,
+  "Zh": "把会议或采访音频整理为文字",
+  "En": "Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, extract text from recordings, or label speakers in interviews or meetings."
+ },
+ {
+  "Name": "vercel-deploy",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/vercel-deploy",
+  "Cat": 5,
+  "Zh": "发布前端项目到 Vercel",
+  "En": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\"."
+ },
+ {
+  "Name": "winui-app",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/winui-app",
+  "Cat": 0,
+  "Zh": "搭建原生 Windows 桌面界面",
+  "En": "Bootstrap, develop, and design modern WinUI 3 desktop applications with C# and the Windows App SDK using official Microsoft guidance, WinUI Gallery patterns, Windows App SDK samples, and CommunityToolkit components. Use when creating a brand new app,"
+ },
+ {
+  "Name": "yeet",
+  "Repo": "openai/skills",
+  "Folder": "skills/.curated/yeet",
+  "Cat": 0,
+  "Zh": "组织 GitHub 提交与拉取请求",
+  "En": "Use only when the user explicitly asks to stage, commit, push, and open a GitHub pull request in one flow using the GitHub CLI (`gh`)."
+ },
+ {
+  "Name": "academy-guide",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/academy-guide",
+  "Cat": 6,
+  "Zh": "学习 Claude 课程内容",
+  "En": "Academy Guide"
+ },
+ {
+  "Name": "algorithmic-art",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/algorithmic-art",
+  "Cat": 1,
+  "Zh": "用代码创作可调参数的图形",
+  "En": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art"
+ },
+ {
+  "Name": "brand-guidelines",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/brand-guidelines",
+  "Cat": 1,
+  "Zh": "使用 Anthropic 品牌配色与字体",
+  "En": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply."
+ },
+ {
+  "Name": "canvas-design",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/canvas-design",
+  "Cat": 1,
+  "Zh": "制作海报和静态视觉稿",
+  "En": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artis"
+ },
+ {
+  "Name": "claude-api",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/claude-api",
+  "Cat": 4,
+  "Zh": "接入 Claude API 与开发工具",
+  "En": "Claude Api"
+ },
+ {
+  "Name": "discernment-nudge",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/discernment-nudge",
+  "Cat": 6,
+  "Zh": "引导反思如何使用人工智能",
+  "En": "Discernment Nudge"
+ },
+ {
+  "Name": "doc-coauthoring",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/doc-coauthoring",
+  "Cat": 2,
+  "Zh": "协作编写提案和技术方案",
+  "En": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, re"
+ },
+ {
+  "Name": "docx",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/docx",
+  "Cat": 2,
+  "Zh": "编辑 Word 文档、样式和表格",
+  "En": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professio"
+ },
+ {
+  "Name": "frontend-design",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/frontend-design",
+  "Cat": 1,
+  "Zh": "设计网页和交互组件",
+  "En": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults."
+ },
+ {
+  "Name": "internal-comms",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/internal-comms",
+  "Cat": 2,
+  "Zh": "撰写团队公告与项目简报",
+  "En": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3"
+ },
+ {
+  "Name": "mcp-builder",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/mcp-builder",
+  "Cat": 4,
+  "Zh": "设计 MCP 服务与工具接口",
+  "En": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or"
+ },
+ {
+  "Name": "pdf",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/pdf",
+  "Cat": 2,
+  "Zh": "制作、解析并检查 PDF 版式",
+  "En": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, "
+ },
+ {
+  "Name": "pptx",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/pptx",
+  "Cat": 2,
+  "Zh": "创建与调整演示文稿",
+  "En": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extra"
+ },
+ {
+  "Name": "skill-creator",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/skill-creator",
+  "Cat": 4,
+  "Zh": "编写、评测和改进技能",
+  "En": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analys"
+ },
+ {
+  "Name": "slack-gif-creator",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/slack-gif-creator",
+  "Cat": 1,
+  "Zh": "制作适合 Slack 的动态表情",
+  "En": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack."
+ },
+ {
+  "Name": "theme-factory",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/theme-factory",
+  "Cat": 1,
+  "Zh": "为作品选择统一的视觉主题",
+  "En": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme"
+ },
+ {
+  "Name": "web-artifacts-builder",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/web-artifacts-builder",
+  "Cat": 1,
+  "Zh": "构建多组件交互式网页",
+  "En": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for "
+ },
+ {
+  "Name": "webapp-testing",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/webapp-testing",
+  "Cat": 0,
+  "Zh": "测试本地网页功能与交互",
+  "En": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs."
+ },
+ {
+  "Name": "xlsx",
+  "Repo": "anthropics/skills",
+  "Folder": "skills/xlsx",
+  "Cat": 2,
+  "Zh": "处理 Excel 工作簿和公式",
+  "En": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting"
+ },
+ {
+  "Name": "vercel-composition-patterns",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/composition-patterns",
+  "Cat": 0,
+  "Zh": "改进 React 组件组合方式",
+  "En": "Vercel Composition Patterns"
+ },
+ {
+  "Name": "deploy-to-vercel",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/deploy-to-vercel",
+  "Cat": 5,
+  "Zh": "生成 Vercel 部署和预览地址",
+  "En": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\"."
+ },
+ {
+  "Name": "vercel-react-best-practices",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/react-best-practices",
+  "Cat": 0,
+  "Zh": "检查 React 和 Next.js 性能",
+  "En": "React and Next.js performance optimization guidelines from Vercel Engineering. This skill should be used when writing, reviewing, or refactoring React/Next.js code to ensure optimal performance patterns. Triggers on tasks involving React components, "
+ },
+ {
+  "Name": "vercel-react-native-skills",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/react-native-skills",
+  "Cat": 0,
+  "Zh": "改善移动应用性能和交互",
+  "En": "Vercel React Native Skills"
+ },
+ {
+  "Name": "vercel-react-view-transitions",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/react-view-transitions",
+  "Cat": 1,
+  "Zh": "创建页面和组件切换动效",
+  "En": "Guide for implementing smooth, native-feeling animations using React's View Transition API (`<ViewTransition>` component, `addTransitionType`, and CSS view transition pseudo-elements). Use this skill whenever the user wants to add page transitions, a"
+ },
+ {
+  "Name": "vercel-cli-with-tokens",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/vercel-cli-with-tokens",
+  "Cat": 5,
+  "Zh": "配置 Vercel 命令行工作流程",
+  "En": "Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI using access tokens rather than interactive login — e.g. \"deploy to vercel\", \"set up vercel\", \"add environment variables to vercel\"."
+ },
+ {
+  "Name": "vercel-optimize",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/vercel-optimize",
+  "Cat": 0,
+  "Zh": "评估站点性能及优化路径",
+  "En": "Use for Vercel cost and performance optimization on deployed projects, especially Next.js, SvelteKit, Nuxt, and limited Astro apps. Collect Vercel metrics, usage, project config, and code scan results first; investigate only metric-backed candidates;"
+ },
+ {
+  "Name": "web-design-guidelines",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/web-design-guidelines",
+  "Cat": 1,
+  "Zh": "检查网页易用性与无障碍设计",
+  "En": "Review UI code for Web Interface Guidelines compliance. Use when asked to \"review my UI\", \"check accessibility\", \"audit design\", \"review UX\", or \"check my site against best practices\"."
+ },
+ {
+  "Name": "writing-guidelines",
+  "Repo": "vercel-labs/agent-skills",
+  "Folder": "skills/writing-guidelines",
+  "Cat": 2,
+  "Zh": "按 Vercel 写作规范编辑文本",
+  "En": "Review docs/prose for Writing Guidelines compliance. Use when asked to \"review my docs\", \"check writing style\", \"audit prose\", \"review docs voice and tone\", or \"check this page against the writing handbook\"."
+ },
+ {
+  "Name": "ask-matt",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/ask-matt",
+  "Cat": 6,
+  "Zh": "从工程实践角度讨论方案",
+  "En": "Ask which skill or flow fits your situation. A router over the skills in this repo."
+ },
+ {
+  "Name": "code-review",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/code-review",
+  "Cat": 0,
+  "Zh": "检查代码变更和缺陷",
+  "En": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both"
+ },
+ {
+  "Name": "codebase-design",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/codebase-design",
+  "Cat": 0,
+  "Zh": "评估代码组织和模块边界",
+  "En": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-mod"
+ },
+ {
+  "Name": "diagnosing-bugs",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/diagnosing-bugs",
+  "Cat": 0,
+  "Zh": "定位并复现软件故障",
+  "En": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow."
+ },
+ {
+  "Name": "domain-modeling",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/domain-modeling",
+  "Cat": 0,
+  "Zh": "梳理领域概念和业务模型",
+  "En": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR."
+ },
+ {
+  "Name": "grill-with-docs",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/grill-with-docs",
+  "Cat": 6,
+  "Zh": "结合文档追问设计细节",
+  "En": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go."
+ },
+ {
+  "Name": "implement-spec",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/implement-spec",
+  "Cat": 0,
+  "Zh": "按技术规格实现功能",
+  "En": "Implement the result of /to-spec and /to-tickets in code."
+ },
+ {
+  "Name": "implement",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/implement",
+  "Cat": 0,
+  "Zh": "将计划落实为代码变更",
+  "En": "Implement a piece of work based on a spec or set of tickets."
+ },
+ {
+  "Name": "improve-codebase-architecture",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/improve-codebase-architecture",
+  "Cat": 0,
+  "Zh": "评估并改善代码架构",
+  "En": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick."
+ },
+ {
+  "Name": "pr",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/pr",
+  "Cat": 0,
+  "Zh": "整理拉取请求",
+  "En": "Use when writing a PR body."
+ },
+ {
+  "Name": "prototype",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/prototype",
+  "Cat": 1,
+  "Zh": "制作可以验证想法的原型",
+  "En": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like."
+ },
+ {
+  "Name": "research",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/research",
+  "Cat": 6,
+  "Zh": "收集并组织研究材料",
+  "En": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent."
+ },
+ {
+  "Name": "retro",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/retro",
+  "Cat": 6,
+  "Zh": "复盘项目过程和改进点",
+  "En": "Conduct a retrospective on a coding session."
+ },
+ {
+  "Name": "setup-matt-pocock-skills",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/setup-matt-pocock-skills",
+  "Cat": 4,
+  "Zh": "配置 Matt Pocock 技能集",
+  "En": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+ },
+ {
+  "Name": "tdd",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/tdd",
+  "Cat": 0,
+  "Zh": "先写验证用例，再开发功能",
+  "En": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests."
+ },
+ {
+  "Name": "to-spec",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/to-spec",
+  "Cat": 0,
+  "Zh": "把讨论整理为技术规格",
+  "En": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+ },
+ {
+  "Name": "to-tickets",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/to-tickets",
+  "Cat": 0,
+  "Zh": "将方案拆解成工单",
+  "En": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker)."
+ },
+ {
+  "Name": "triage",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/triage",
+  "Cat": 0,
+  "Zh": "分类问题并排定处理顺序",
+  "En": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs."
+ },
+ {
+  "Name": "wayfinder",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/wayfinder",
+  "Cat": 6,
+  "Zh": "规划跨多个会话的大型任务",
+  "En": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear."
+ },
+ {
+  "Name": "wizard",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/engineering/wizard",
+  "Cat": 0,
+  "Zh": "编写分步操作向导",
+  "En": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cut"
+ },
+ {
+  "Name": "claude-handoff",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/claude-handoff",
+  "Cat": 4,
+  "Zh": "整理跨会话交接材料",
+  "En": "Hand the current conversation off to a fresh background agent that picks up the work immediately."
+ },
+ {
+  "Name": "ea",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/ea",
+  "Cat": 6,
+  "Zh": "整理个人事务与待办事项",
+  "En": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context."
+ },
+ {
+  "Name": "loop-me",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/loop-me",
+  "Cat": 4,
+  "Zh": "讨论自动化工作流程的规格",
+  "En": "Grill me about specs for the workflows I want to build, within this workspace."
+ },
+ {
+  "Name": "perfect-docs",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/perfect-docs",
+  "Cat": 2,
+  "Zh": "精炼和校对技术文档",
+  "En": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, red"
+ },
+ {
+  "Name": "setup-ts-deep-modules",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/setup-ts-deep-modules",
+  "Cat": 0,
+  "Zh": "设置 TypeScript 模块结构",
+  "En": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked."
+ },
+ {
+  "Name": "software-factory",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/software-factory",
+  "Cat": 0,
+  "Zh": "组织软件开发流程",
+  "En": "Shared language for designing a software factory: the tasks it runs and the services it plugs into."
+ },
+ {
+  "Name": "writing-beats",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/writing-beats",
+  "Cat": 2,
+  "Zh": "提炼文章的叙述节奏",
+  "En": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it."
+ },
+ {
+  "Name": "writing-fragments",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/writing-fragments",
+  "Cat": 2,
+  "Zh": "从原始材料中提炼写作片段",
+  "En": "Writing, explore: mine raw fragments, no structure yet."
+ },
+ {
+  "Name": "writing-shape",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/in-progress/writing-shape",
+  "Cat": 2,
+  "Zh": "组织文章结构和段落",
+  "En": "Writing, exploit: shape raw material into an article, paragraph by paragraph."
+ },
+ {
+  "Name": "git-guardrails-claude-code",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/misc/git-guardrails-claude-code",
+  "Cat": 0,
+  "Zh": "配置 Git 操作保护措施",
+  "En": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code."
+ },
+ {
+  "Name": "migrate-to-shoehorn",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/misc/migrate-to-shoehorn",
+  "Cat": 0,
+  "Zh": "迁移测试对象构造方式",
+  "En": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data."
+ },
+ {
+  "Name": "scaffold-exercises",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/misc/scaffold-exercises",
+  "Cat": 6,
+  "Zh": "搭建练习题和示例骨架",
+  "En": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section."
+ },
+ {
+  "Name": "grill-me",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/productivity/grill-me",
+  "Cat": 6,
+  "Zh": "通过追问澄清设计约束",
+  "En": "A relentless interview to sharpen a plan or design."
+ },
+ {
+  "Name": "grilling",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/productivity/grilling",
+  "Cat": 6,
+  "Zh": "逐步推敲提案和决策",
+  "En": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases."
+ },
+ {
+  "Name": "handoff",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/productivity/handoff",
+  "Cat": 2,
+  "Zh": "生成任务交接摘要",
+  "En": "Compact the current conversation into a handoff document for another agent to pick up."
+ },
+ {
+  "Name": "teach",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/productivity/teach",
+  "Cat": 6,
+  "Zh": "把主题拆解为教学步骤",
+  "En": "Teach the user a new skill or concept, within this workspace."
+ },
+ {
+  "Name": "to-questionnaire",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/productivity/to-questionnaire",
+  "Cat": 6,
+  "Zh": "从需求提炼成问卷",
+  "En": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in."
+ },
+ {
+  "Name": "wait-what",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/productivity/wait-what",
+  "Cat": 6,
+  "Zh": "用更清楚的方式复述观点",
+  "En": "Stop. That last message did not land: re-pitch it."
+ },
+ {
+  "Name": "writing-for-agents",
+  "Repo": "mattpocock/skills",
+  "Folder": "skills/productivity/writing-for-agents",
+  "Cat": 4,
+  "Zh": "编写适合智能体阅读的说明",
+  "En": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md."
+ }
+]

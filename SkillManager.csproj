@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeFrameworkVersion>10.0.14</RuntimeFrameworkVersion>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <NuGetAudit>false</NuGetAudit>
+    <NoWarn>$(NoWarn);WPF0001;CS4014</NoWarn><Version>1.2.3</Version>
+    <ApplicationIcon Condition="Exists('app.ico')">app.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup><EmbeddedResource Include="awesome-files.json.gz" LogicalName="SkillManager.awesome-files.json.gz"/><EmbeddedResource Include="awesome.json.gz" LogicalName="SkillManager.awesome.json.gz"/><EmbeddedResource Include="catalog.tsv"/><EmbeddedResource Include="catalog-market.json"/><Resource Include="app.ico"/></ItemGroup>
+</Project>
+
+
