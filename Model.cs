@@ -47,6 +47,7 @@ class Prefs {
     public bool Dark {get;set;}=true;
     public bool NewTheme {get;set;}
     public bool Auto {get;set;}
+    public bool CheckAppUpdates {get;set;}=true;
     public string Last {get;set;}="";
     public List<string> Roots {get;set;}=[];
     public Dictionary<string,Meta> Items {get;set;}=new();

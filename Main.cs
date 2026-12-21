@@ -29,6 +29,7 @@ sealed partial class Main:Window {
                 marketPage=marketPage*(a.PreviousSize.Height<804?6:9)/PageSize;MarketRows();
             }
         };
+        Closed+=(_,_)=>StopReleaseChecks();
         Closing+=(_,a)=>{if(busy||checking!=null){running?.Cancel();checking?.Cancel();a.Cancel=true;}else EndSearch();};
         PreviewKeyDown+=(_,a)=>{
             if(busy)return;
@@ -54,9 +55,9 @@ sealed partial class Main:Window {
         else headActions.Content=null;
     }
     void Build(){
-        MarkDuplicates();Title=AppName+"    ·    1.2.3";
+        MarkDuplicates();Title=AppName+"    ·    "+AppRelease.Current;
         var mark=Atmosphere.Logo();
-        var logo=GridOf("36 *",mark,Stack(Txt(AppName,English?15:17,Ink,true),Txt("SKILL MANAGER  /  1.2.3",9.5,Muted,true).M(0,3)).M(9)).M(8,9,0,14);
+        var logo=GridOf("36 *",mark,Stack(Txt(AppName,English?15:17,Ink,true),Txt("SKILL MANAGER  /  "+AppRelease.Current,9.5,Muted,true).M(0,3)).M(9)).M(8,9,0,14);
         var nav=Stack(logo,ScopeSelect());
         var stats=new Dictionary<int,int>{{0,All.Count},{1,All.Count(e=>e.Ready)},{2,All.Count(Enabled)},{3,All.Count(e=>e.Off)},{4,All.Count(e=>e.Dup)},{5,All.Count(e=>e.M.Source==""&&!e.M.Local&&!e.Protected)}};
         foreach(int i in new[]{0,9,1,2,3,4,5,6,7,8}){
@@ -70,7 +71,10 @@ sealed partial class Main:Window {
             nav.Children.Add(layer);
         }
         var bottom=GridOf("* a",Btn(T("English","简体中文"),()=>Switch(!English,P.Dark),"flat","\uE774"),Btn("",()=>Switch(English,!Dark),"flat",Dark?"\uE706":"\uE708",T("切换明暗模式","Switch theme"))).M(0,6,0,3);
-        var sidebar=Box(Dock(new Border(),Scroll(nav),bottom),Rail,0,13,Edge);sidebar.BorderThickness=new(0,0,1,0);
+        releaseNotice=new(){HorizontalContentAlignment=H.Stretch};
+        releaseSettings=null;
+        DrawRelease();
+        var sidebar=Box(Dock(new Border(),Scroll(nav),Stack(releaseNotice,bottom)),Rail,0,13,Edge);sidebar.BorderThickness=new(0,0,1,0);
         center=new(){HorizontalContentAlignment=H.Stretch,VerticalContentAlignment=V.Stretch};
         foot=new(){HorizontalContentAlignment=H.Stretch};
         status=Txt(checking!=null?checkMessage:core.Errors>0?T($"有 {core.Errors} 处读取异常，详见操作记录",$"{core.Errors} read errors. See Activity."):page<6?T("双击查看详情    ·    Ctrl + F 搜索","Double-click for details    ·    Ctrl + F to search"):"",12,core.Errors>0?Gold:Muted);

@@ -39,7 +39,7 @@ sealed class GitHubSession {
     }
     static HttpRequestMessage Request(string route,string secret){
         var req=new HttpRequestMessage(HttpMethod.Get,Api+route);
-        req.Headers.UserAgent.ParseAdd("SkillManager-Desktop/1.2.3");
+        req.Headers.UserAgent.ParseAdd(AppRelease.UserAgent);
         req.Headers.Accept.Add(new("application/vnd.github+json"));
         if(secret!="")req.Headers.Authorization=new AuthenticationHeaderValue("Bearer",secret);
         return req;
@@ -160,7 +160,7 @@ sealed class GitHubSession {
     }
     async Task<JsonElement> OAuth(string path,Dictionary<string,string> args,CancellationToken ct){
         using var request=new HttpRequestMessage(HttpMethod.Post,"https://github.com/login/"+path){Content=new FormUrlEncodedContent(args)};
-        request.Headers.UserAgent.ParseAdd("SkillManager-Desktop/1.2.3");
+        request.Headers.UserAgent.ParseAdd(AppRelease.UserAgent);
         request.Headers.Accept.Add(new("application/json"));
         using var response=await http.SendAsync(request,ct);Status(response);return await Read(response,ct);
     }

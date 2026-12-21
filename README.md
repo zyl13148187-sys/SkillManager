@@ -2,7 +2,7 @@
 
 在 Windows 上集中管理 Codex 等 AI 助手的技能。按 Agent 查看已安装的技能，核对来源和文件差异，只更新选中的项目。支持中文和英文界面。
 
-**[下载 Windows x64 免安装包](https://github.com/zyl13148187-sys/SkillManager/releases/download/v1.2.3/SkillManager-1.2.3-win-x64.zip)** · [发布记录](https://github.com/zyl13148187-sys/SkillManager/releases) · [使用说明](使用说明.md) · [构建与测试](BUILD.md)
+**[下载 Windows x64 免安装包](https://github.com/zyl13148187-sys/SkillManager/releases/download/v1.2.4/SkillManager-1.2.3-win-x64.zip)** · [发布记录](https://github.com/zyl13148187-sys/SkillManager/releases) · [使用说明](使用说明.md) · [构建与测试](BUILD.md)
 
 ## 开始使用
 
@@ -11,11 +11,17 @@
 3. 进入「技能市场」，选择安装目标。搜索技能，点击「下载并预览」，检查文件和来源后再安装。
 4. 点击「检查更新」，在更新中心查看差异，勾选需要的项目，再点击「更新所选」。更新前程序会自动备份。若有本地修改，请先确认差异。
 
+## 检查软件更新
+
+v1.2.4 起，程序会在启动后和运行期间每 6 小时检查 GitHub 最新正式版。发现新版本后，点击左下角「前往下载」即可在默认浏览器打开[最新发布页](https://github.com/zyl13148187-sys/SkillManager/releases/latest)。也可以在「设置 → 软件更新」手动检查或关闭自动检查。
+
+旧版用户请先手动下载一次。关闭程序，备份原文件夹并解压新版到原目录，保留 `Data` 和 `Backups`。程序不会自动覆盖本地文件。
+
 ## 技能市场
 
 | 来源 | 用法 |
 | --- | --- |
-| Agentic Awesome | v1.2.3 内置 3,884 个技能目录、132 个分类。可离线搜索中英文介绍、路径和分类，按兼容性或安装状态筛选。 |
+| Agentic Awesome | 内置 3,884 个技能目录、132 个分类。可离线搜索中英文介绍、路径和分类，按兼容性或安装状态筛选。 |
 | skills.sh、ClawHub、GitHub | 在线发现技能。可在「管理来源」中选择启用的来源。GitHub 登录为可选功能。 |
 
 在 Agentic Awesome 中，搜索和翻页只读取本地索引。「刷新目录」只下载上游 JSON 索引。安装和检查更新时优先获取所需文件，接口受限时可能下载整个仓库归档。中文说明多为机器翻译，具体用途请核对原文和技能文件。
@@ -24,7 +30,9 @@
 
 ## English
 
-Skill Manager is a portable, bilingual Windows x64 desktop app for AI agent skills. Extract the [release ZIP](https://github.com/zyl13148187-sys/SkillManager/releases/tag/v1.2.3) to a writable folder and launch `SkillManager.exe`. Filter by agent, browse the offline catalog or search online, preview files before installation and apply selected updates with automatic backups.
+Skill Manager is a portable, bilingual Windows x64 desktop app for AI agent skills. Extract the [release ZIP](https://github.com/zyl13148187-sys/SkillManager/releases/tag/v1.2.4) to a writable folder and launch `SkillManager.exe`. Filter by agent, browse the offline catalog or search online, preview files before installation and apply selected updates with automatic backups.
+
+App updates are checked at startup and every six hours. Click **Download** to open the latest GitHub release in your default browser. Use **Settings → App updates** for manual checks or to turn off background checks.
 
 To build from source on Windows, see [BUILD.md](BUILD.md). The application uses WPF and .NET 10. The bundled catalog is ready to use without running the optional Python tools.
 

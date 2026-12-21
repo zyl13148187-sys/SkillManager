@@ -136,7 +136,11 @@ sealed partial class Main {
         void Section(string title,params UIElement[] children)=>settings.Children.Add(Box(Stack([Txt(title,16,Ink,true).M(0,0,0,12),..children]),Paper,12,18,Edge).M(0,0,7,14));
         Section(T("显示","Appearance"),Row(Btn("简体中文",()=>Switch(false,Dark),English?"":"main"),Btn("English",()=>Switch(true,Dark),English?"main":"").M(9),
             Btn(T("浅色","Light"),()=>Switch(English,false),Dark?"":"main").M(22),Btn(T("深色","Dark"),()=>Switch(English,true),Dark?"main":"").M(9)));
-        Section(T("更新与备份","Updates & backups"),Tick(T("启动时检查已关联来源，仅下载用于比较的临时文件","Check linked sources on startup. Only download previews."),P.Auto,v=>{P.Auto=v;core.Db.Save();}),
+        releaseSettings=new(){HorizontalContentAlignment=H.Stretch};
+        DrawRelease();
+        Section(T("软件更新","App updates"),releaseSettings,
+            Tick(T("启动后及运行期间每 6 小时自动检查软件新版本","Check for app updates at startup and every 6 hours"),P.CheckAppUpdates,SetReleaseAuto).M(0,6));
+        Section(T("技能更新与备份","Skill updates & backups"),Tick(T("启动时检查已关联来源，仅下载用于比较的临时文件","Check linked sources on startup. Only download previews."),P.Auto,v=>{P.Auto=v;core.Db.Save();}),
             Txt(T("默认手动检查，始终只更新勾选项。备份验证失败会中止该项操作。GitHub 检查使用公开仓库，不上传本地文件。","Manual by default. Only selected items update. A failed backup blocks replacement. GitHub checks use public repositories and do not upload local files."),13,Muted,false,true).M(0,6),
             GridOf("* a",Txt(core.Root,12,Muted),Btn(T("打开数据目录","Open data"),()=>Open(core.Root))).M(0,8));
         var paths=Stack();

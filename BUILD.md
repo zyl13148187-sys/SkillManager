@@ -1,4 +1,6 @@
-# Skill Manager 1.2.3
+# Skill Manager 1.2.4
+
+Run `SkillManager.exe --release-test` for isolated version and redirect tests. Add `--live-release` to read the public GitHub release tag. The `--qa` UI test simulates a new version, intercepts the browser launch and checks both languages. Publish stable versions as vMAJOR.MINOR.PATCH and mark the release as Latest. The application version is read from the project assembly.
 
 Build on Windows x64 with the SDK in global.json. The WPF application uses the Windows SQLite library. No external database server, Python, Node.js or third-party UI libraries are required.
 

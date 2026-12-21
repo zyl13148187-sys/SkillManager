@@ -6,12 +6,14 @@ static class Program {
         #if VERIFY_ORIGINS
         if(args.Contains("--verify-origins")){Engine.VerifyOrigins().GetAwaiter().GetResult();return 0;}
 #endif
+        bool releaseTest=args.Contains("--release-test");
         bool qa=args.Contains("--qa"),net=args.Contains("--net-test"),market=args.Contains("--market-test"),online=args.Contains("--online-test"),sites=args.Contains("--sites-test"),gitTest=args.Contains("--github-test"),awesome=args.Contains("--awesome-test");
         string root=AppContext.BaseDirectory;
         string test=Path.Combine(root,"QA");
         try{
-            if(qa||net||market||online||sites||gitTest||awesome){
+            if(qa||net||market||online||sites||gitTest||awesome||releaseTest){
                 Directory.CreateDirectory(test);
+                if(releaseTest){Tests.ReleaseCheck(test,args.Contains("--live-release")).GetAwaiter().GetResult();return 0;}
                 if(awesome){Tests.Awesome(test).GetAwaiter().GetResult();return 0;}
                 if(gitTest){Tests.GitHub(test,args.Contains("--vault-test")).GetAwaiter().GetResult();return 0;}
                 if(sites){Tests.Sites(test).GetAwaiter().GetResult();return 0;}
@@ -40,6 +42,7 @@ static class Program {
             window.ContentRendered+=Handler;
             async void Handler(object? sender,EventArgs ev){
                 window.ContentRendered-=Handler;
+                if(!qa)window.StartReleaseChecks();
                 await window.Init();
                 if(qa){
                     await window.Qa(test);
@@ -49,7 +52,7 @@ static class Program {
             if(qa){window.ShowInTaskbar=false;window.Left=-6000;window.Top=-6000;window.WindowStartupLocation=WindowStartupLocation.Manual;window.ShowActivated=false;}
             return app.Run(window);
         }catch(Exception ex){
-            if(qa||net||market||online||sites||gitTest||awesome)File.WriteAllText(Path.Combine(test,"error.log"),ex.ToString());
+            if(qa||net||market||online||sites||gitTest||awesome||releaseTest)File.WriteAllText(Path.Combine(test,"error.log"),ex.ToString());
             else MessageBox.Show(ex.Message,"Skill Manager");
             return 2;
         }
@@ -66,6 +69,7 @@ sealed partial class Main {
             var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(screen));using var file=File.Create(Path.Combine(folder,name+".png"));png.Save(file);
         }
         await Shot("zh");
+        await ReleaseTrial(folder,Shot);
         File.WriteAllLines(Path.Combine(folder,"scope.txt"),new[]{"Unique directories "+core.All.Count,"Read errors "+core.Errors}
             .Concat(core.All.SelectMany(e=>e.Agents).Distinct().Order().Select(a=>a+"  "+core.Scope(a).Count+" / "+core.Checkable(a).Count+" linked")));
         var original=Agent;

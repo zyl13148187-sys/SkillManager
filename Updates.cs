@@ -3,7 +3,7 @@ using System.Net.Http;
 namespace SkillManager;
 
 sealed partial class Engine {
-    static readonly HttpClient client=new(){Timeout=TimeSpan.FromSeconds(65),DefaultRequestHeaders={{"User-Agent","SkillManager-Desktop/1.2.3"}}};
+    static readonly HttpClient client=new(){Timeout=TimeSpan.FromSeconds(65),DefaultRequestHeaders={{"User-Agent",AppRelease.UserAgent}}};
     readonly System.Collections.Concurrent.ConcurrentDictionary<string,string> archives=new();
     public static string Repo(string source){
         var m=Regex.Match(source.Trim(),@"^https://github\.com/([A-Za-z0-9_-]+/[A-Za-z0-9_.-]+?)(?:\.git)?/?$",RegexOptions.IgnoreCase);
