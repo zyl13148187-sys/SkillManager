@@ -2,7 +2,7 @@
 
 在 Windows 上集中管理 Codex 等 AI 助手的技能。按 Agent 查看已安装的技能，核对来源和文件差异，只更新选中的项目。支持中文和英文界面。
 
-**[下载 Windows x64 免安装包](https://github.com/zyl13148187-sys/SkillManager/releases/download/v1.2.4/SkillManager-1.2.3-win-x64.zip)** · [发布记录](https://github.com/zyl13148187-sys/SkillManager/releases) · [使用说明](使用说明.md) · [构建与测试](BUILD.md)
+**[下载 Windows x64 免安装包](https://github.com/zyl13148187-sys/SkillManager/releases/download/v1.2.4/SkillManager-1.2.4-win-x64.zip)** · [发布记录](https://github.com/zyl13148187-sys/SkillManager/releases) · [使用说明](使用说明.md) · [构建与测试](BUILD.md)
 
 ## 开始使用
 
