@@ -46,7 +46,7 @@ sealed partial class Main {
         }
         var top=Stack(GridOf("* a",Txt(T("市场来源","Marketplace sources"),21,Ink,true),Btn(T("添加来源","Add source"),()=>EditFeed(null),"","\uE710")),
             Txt(T("取消勾选即可停用。移除来源会保留已安装技能和各自的更新链接。","Disable by unchecking. Removing a source keeps installed skills and their update links."),13,Muted,false,true).M(0,8,0,14));
-        var bottom=Stack(Tick(T("自动翻译当前页公开简介，保留原文（使用 MyMemory）","Translate visible public summaries with MyMemory"),translate,v=>translate=v).M(0,10),
+        var bottom=Stack(Tick(T("自动翻译当前页公开简介（引擎见设置）","Translate public summaries using the selected provider"),translate,v=>translate=v).M(0,10),
             GridOf("* a a",Txt(T("不会发送本机技能文件或备注。","Local files and notes are never sent."),12,Muted),Btn(T("取消","Cancel"),w.Close).M(0,0,9),Btn(T("保存","Save"),Save,"main")).M(0,10));
         w.Content=Dock(top,Scroll(stack),bottom).M(22,22,22,22);
         if(w.ShowDialog()==true){ResetMarket();feedKey="";Build();}else MarketRows();
@@ -54,7 +54,7 @@ sealed partial class Main {
     Task descriptions=Task.CompletedTask;
     static bool ChineseText(string text)=>Regex.IsMatch(text,@"[\u4e00-\u9fff]{2}");
     bool NeedsDetails(Offer o)=>o.Website&&o.Site==null||o.SourceText==""&&o.Origin=="skills.sh"||
-        P.Translate&&(English?o.EnglishSummary==""&&ChineseText(o.SourceText):!o.HasChinese&&o.Translation=="");
+        P.Translate&&!English&&!o.HasChinese&&o.Translation=="";
     async Task ResolveAndReview(Offer o){
         if(!CanDownload())return;
         o.Issue="";
@@ -68,7 +68,7 @@ sealed partial class Main {
         if(o.Site!=null)OfferView(o);
     }
     async Task TranslateItems(Offer[] items,bool manual=false){
-        translating?.Cancel();
+        translating?.Cancel();translating=null;
         if(items.Length==0)return;
         using var cts=new CancellationTokenSource();translating=cts;var token=cts.Token;
         int ok=0;var failure="";
@@ -87,20 +87,20 @@ sealed partial class Main {
                 token.ThrowIfCancellationRequested();
                 if(s.Length==0){failure=T("来源缺少公开说明","No public description");return;}
                 o.Original=s;
-                if(!translate||en&&(!ChineseText(s)||o.EnglishSummary!="")||!en&&(o.HasChinese||o.Translation!=""))return;
-                var translated=await Engine.TranslatePublic(s,token,en);
+                if(en||!translate||!manual&&(o.HasChinese||o.Translation!=""))return;
+                var translated=await core.Books.Make(P,o.Name,s,false,manual,token);
                 if(!en&&s.StartsWith("Production engineering guide, patterns, and best practices for ",StringComparison.OrdinalIgnoreCase)
                     &&o.Zh.StartsWith("用途提示 · ")&&o.Zh.Length>15){
                     var topic=Regex.Match(s,@" in ([^,]+?)(?:,| & |\.$)");
                     if(topic.Success)translated=topic.Groups[1].Value+" 实践指南，介绍如何"+o.Zh["用途提示 · ".Length..]+"。";
                 }
                 token.ThrowIfCancellationRequested();
-                if(en)o.EnglishSummary=translated;else o.Translation=translated;
-                P.Translations[(en?"en|":"")+o.Id]=translated;ok++;
+                o.Translation=translated;
+                core.Books.Record(ChineseBooks.Key(o.Name,s),translated);ok++;
             }catch(Exception ex){
                 if(!token.IsCancellationRequested){
                     if(o.Website&&o.Site==null)o.Issue=ex.Message;
-                    failure=ex.Message;
+                    failure=WordError(ex);
                 }
             }finally{
                 limit.Release();
@@ -116,8 +116,8 @@ sealed partial class Main {
         await Task.WhenAll(items.Select(Fill));
         if(translating!=cts||token.IsCancellationRequested)return;
         translating=null;
-        while(P.Translations.Count>1000)P.Translations.Remove(P.Translations.Keys.First());
-        if(ok>0)try{core.Db.Save();}catch(Exception e){core.Log("Translation cache "+e.Message);}
+        if(ok>0)try{await Task.Run(core.Books.Save);}catch(Exception e){core.Log("Translation cache "+e.Message);}
+        if(token.IsCancellationRequested||page!=9||releaseStopped)return;
         if(manual&&ok==0)Info(T("未能翻译。","Translation unavailable. ")+failure);
         if(page==9&&!busy&&manual){MarketRows(false);if(ok>0)OfferView(items[0]);}
         else if(page==9&&!busy&&!en&&translate&&failure!="")status.Text=T("部分简介或来源暂未解析，可在详情中重试。","Some descriptions or sources could not be loaded.");

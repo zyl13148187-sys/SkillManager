@@ -8,12 +8,14 @@ sealed partial class Engine:IDisposable {
     static string Config=>Path.Combine(Home,".codex","config.toml");
     public readonly string Root,BackupRoot,Temp,LogPath;
     public Store Db;
+    public readonly ChineseBooks Books;
     public Prefs P=>Db.P;
     public List<Entry> All=[];
     public int Errors;
     public Engine(string root){
         Root=Path.GetFullPath(root);
         Db=new(Path.Combine(Root,"Data"));
+        Books=new(Root);
         BackupRoot=Path.Combine(Root,"Backups");
         LogPath=Path.Combine(Root,"Logs","events.log");
         Temp=Path.Combine(Path.GetTempPath(),"SkillManager-"+Guid.NewGuid().ToString("N"));
@@ -24,7 +26,7 @@ sealed partial class Engine:IDisposable {
     public void Log(string text){
         try{lock(Db)File.AppendAllText(LogPath,DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")+"    "+text.ReplaceLineEndings(" ")+"\r\n");}catch(IOException){}
     }
-    public void Dispose(){Db.Dispose();Clean(Temp);}
+    public void Dispose(){Books.Dispose();Db.Dispose();Clean(Temp);}
     static bool Link(string p)=>(File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0;
     static void Clean(string p){try{if(Directory.Exists(p)&&!Link(p))Directory.Delete(p,true);}catch{}}
     static string Read(string p)=>File.Exists(p)?File.ReadAllText(p):"";
@@ -100,6 +102,7 @@ sealed partial class Engine:IDisposable {
         All=seen.Values.OrderBy(e=>e.Name,StringComparer.OrdinalIgnoreCase).ThenBy(e=>e.Kind).ToList();
         foreach(var g in All.GroupBy(e=>e.Name,StringComparer.OrdinalIgnoreCase).Where(g=>g.Count()>1))foreach(var e in g)e.Dup=true;
         foreach(var e in All){
+            Books.Apply(e);
             AssignAgents(e,otherRoots);
             e.Off=e.HasCodex&&Disabled(config,e);
 

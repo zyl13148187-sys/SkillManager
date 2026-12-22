@@ -20,7 +20,7 @@ record Offer(string Name,string Repo,string Folder,int Cat,string Zh,string En){
     public string Original {get;set;}="";
     public string SourceText=>Original!=""?Original:Site?.Summary is {Length:>0} summary?summary:En;
     public string EnglishSummary {get;set;}="";
-    public string Title=>English?(EnglishSummary!=""?EnglishSummary:SourceText):Translation!=""?Translation:Zh;
+    public string Title=>English?SourceText:Translation!=""?Translation:Zh;
     public bool HasChinese=>!Zh.StartsWith("用途提示")&&!Zh.StartsWith("暂无中文")&&Regex.IsMatch(Zh,@"[\u4e00-\u9fff]{2}");
     public string Id=>Origin+"|"+Repo+"|"+Branch+"|"+Folder+"|"+Slug+"|"+Name;
     public string Address=>Website?Site?.Address??"":Origin=="ClawHub"?"https://clawhub.ai/"+Repo.Split('/')[0]+"/skills/"+Slug:"https://github.com/"+Repo;
@@ -107,7 +107,7 @@ sealed partial class Engine {
         var old=P.Items.GetValueOrDefault(d.ToUpperInvariant());
         Require(old?.Locked!=true,T("目标目录已锁定","Destination is locked"));
         var meta=new Meta{Source=offer.Address,Folder=offer.Folder,Branch=offer.Branch,PublisherId=offer.PublisherId,InstalledFor=Target,Provider=offer.Origin is "Local" or "Custom"?"GitHub":offer.Origin,Baseline=package.Snap.Hash,
-            Zh=offer.Translation.Length>0?offer.Translation:offer.Zh,Origin="技能市场 · "+offer.Code+" · "+DateTime.Now.ToString("yyyy-MM-dd"),
+            TranslationSource="market",Zh=offer.Translation.Length>0?offer.Translation:offer.Zh,Origin="技能市场 · "+offer.Code+" · "+DateTime.Now.ToString("yyyy-MM-dd"),
             OriginEn="Marketplace · "+offer.Code+" · "+DateTime.Now.ToString("yyyy-MM-dd")};
         var entry=new Entry{Kind=Target=="Codex"?0:7,Dir=d,Name=offer.Name,About=offer.En,Zh=offer.Zh,M=meta};
         Swap(entry,package.Stage,package.Snap.Hash,null);

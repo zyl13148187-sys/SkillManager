@@ -1,4 +1,11 @@
-# Skill Manager 1.2.4
+# Skill Manager 1.2.5
+
+Translation tests on Windows x64
+1. Run `SkillManager.exe --install-language` in a dedicated release folder to download and validate the offline runtime. `--from-archives` reads the six verified ZIP files named in OfflineChinese.cs from an adjacent archives folder instead.
+2. Run `--language-test` for local translation, cache, endpoint, privacy defaults and simulated chat tests. `--qa` tests UI and batch filling. Add `--qa-pack` with the six archives present for a clean offline UI test. The `--online-ui` option queries public markets.
+3. `--audit-chinese` reports counts and missing names in QA. `--fill-chinese` uses the local model for missing entries and writes the separate cache. Keep the entire QA, Data, archives and Backups folders private.
+
+
 
 Run `SkillManager.exe --release-test` for isolated version and redirect tests. Add `--live-release` to read the public GitHub release tag. The `--qa` UI test simulates a new version, intercepts the browser launch and checks both languages. Publish stable versions as vMAJOR.MINOR.PATCH and mark the release as Latest. The application version is read from the project assembly.
 

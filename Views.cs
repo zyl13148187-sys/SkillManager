@@ -11,7 +11,9 @@ sealed partial class Main {
         var w=Dialog(e.Name,850,805);
         var content=Stack();
         void Add(UIElement item)=>content.Children.Add(item);
-        var zh=Edit(m.Zh==""?e.Zh:m.Zh,true);zh.Height=72;
+        string initial=e.ChineseInfo;
+        var zh=Edit(initial,true);zh.Height=78;
+        string proposed="";
         var tag=Edit(m.Tag);var note=Edit(m.Note);
         var sourceBox=Edit(m.Source);var branch=Edit(m.Branch);var sub=Edit(m.Folder);
         bool locked=m.Locked,local=m.Local;
@@ -21,6 +23,8 @@ sealed partial class Main {
         var custom=Tick(T("自建技能，跳过更新","Local only, skip updates"),local,x=>local=x);
         bool Save(){
             if(checking!=null){MessageBox.Show(w,T("请在检查完成后保存。","Wait for checks to finish before saving."));return false;}
+            var edited=zh.Text.Trim();
+            if(edited!=initial.Trim()&&edited!=""&&!ChineseBooks.Valid(edited)){MessageBox.Show(w,T("请填写中文介绍或留空。","Enter a Chinese description or clear the field."));return false;}
             string src=local?"":sourceBox.Text.Trim(),br=branch.Text.Trim(),folder=sub.Text.Trim().Replace('\\','/').Trim('/');
             try{Engine.Validate(new(){Source=src,Branch=br,Folder=folder});}
             catch(Exception ex){MessageBox.Show(w,ex.Message);return false;}
@@ -33,7 +37,13 @@ sealed partial class Main {
             }
             
             m.Source=src;m.Folder=folder;m.Branch=br;m.Local=local;m.Tag=tag.Text.Trim();m.Note=note.Text.Trim();m.Locked=locked;
-            m.Zh=zh.Text.Trim()==e.Zh?"":zh.Text.Trim();core.Db.Save();category=0;return true;
+            if(zh.Text.Trim()!=initial.Trim()){
+                var value=zh.Text.Trim();
+                
+                if(value==proposed&&proposed!=""){core.Books.Record(ChineseBooks.Key(e),value);core.Books.Save();e.Zh=value;value="";}
+                m.TranslationSource="";m.Zh=value;
+            }
+            core.Db.Save();category=0;return true;
         }
         Add(GridOf("* a a",Txt(e.Location+"    /    "+e.Category,14,Blue,true),
             Btn(T("打开目录","Open folder"),()=>Open(e.Dir),"link","\uE8B7"),
@@ -52,6 +62,20 @@ sealed partial class Main {
         }else if(e.Protected)Add(Txt(T("受保护的系统、插件、链接或子目录。请通过原管理工具维护。","Protected system, plugin, linked or nested skill. Use its original manager."),13,Gold,false,true).M(0,10));
         if(e.Kind==1)Add(Txt(T("Agents 目录可能被多个应用使用。直接替换文件不会同步改写外部安装工具的锁文件。","Other agents may share these files. External installer lock files are left untouched."),12,Muted,false,true).M(0,9));
         Add(Labelled(T("中文功能介绍","Chinese description"),zh));
+        var retry=Btn(T("重新翻译","Retranslate"),()=>{},"link");
+        using var detailToken=new CancellationTokenSource();
+        w.Closed+=(_,_)=>detailToken.Cancel();
+        var noteText=Txt("",12,Muted,false,true);
+        retry.Click+=async(_,_)=>{
+            retry.IsEnabled=false;noteText.Text=T("正在处理…","Translating…");
+            try{
+                var result=await core.Books.Make(P,e.Name,e.About,true,true,detailToken.Token);
+                if(detailToken.IsCancellationRequested)return;
+                zh.Text=proposed=result;noteText.Text=T("预览译文，保存后生效。","Preview. Save to apply.");
+            }catch(Exception ex){noteText.Text=WordError(ex);}
+            finally{retry.IsEnabled=true;}
+        };
+        Add(GridOf("* a a",noteText,Btn(T("简介原文","Original"),()=>Inspect(e.Name,e.About),"link"),retry));
         if(English)Add(Txt(e.About,13,Muted,false,true).M(0,7));
         Add(GridOf("* 2*",Labelled(T("自定义分类","Custom category"),tag).M(0,0,12),Labelled(T("备注 / 标签","Notes / tags"),note)));
         Add(Row(protect,custom.M(20)).M(0,10));
@@ -140,6 +164,7 @@ sealed partial class Main {
         DrawRelease();
         Section(T("软件更新","App updates"),releaseSettings,
             Tick(T("启动后及运行期间每 6 小时自动检查软件新版本","Check for app updates at startup and every 6 hours"),P.CheckAppUpdates,SetReleaseAuto).M(0,6));
+        Section(T("中文介绍","Chinese descriptions"),TranslationSection());
         Section(T("技能更新与备份","Skill updates & backups"),Tick(T("启动时检查已关联来源，仅下载用于比较的临时文件","Check linked sources on startup. Only download previews."),P.Auto,v=>{P.Auto=v;core.Db.Save();}),
             Txt(T("默认手动检查，始终只更新勾选项。备份验证失败会中止该项操作。GitHub 检查使用公开仓库，不上传本地文件。","Manual by default. Only selected items update. A failed backup blocks replacement. GitHub checks use public repositories and do not upload local files."),13,Muted,false,true).M(0,6),
             GridOf("* a",Txt(core.Root,12,Muted),Btn(T("打开数据目录","Open data"),()=>Open(core.Root))).M(0,8));

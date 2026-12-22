@@ -47,7 +47,7 @@ sealed partial class Main {
         if(checking==null){
             status.Text=marketNote!=""?marketNote:InAwesome?T("本地索引 · ","Local index · ")+(core.AwesomeStamp==""?T("随程序内置","Bundled"):core.AwesomeStamp)+T("   ·   刷新目录仅更新索引，点击预览时下载文件。","   ·   Refresh updates the index. Preview downloads files."):T("安装量按来源公布的数据排序，下载量和星标单独显示。","Install counts, downloads and stars are separate metrics.");status.ToolTip=status.Text;
         }
-        if(translate&&(searching==null||githubWait!="")&&!busy)descriptions=TranslateItems(visibleOffers.Where(o=>(online!=null&&o.Origin!="Local"||o.Awesome?.ChineseText=="")&&NeedsDetails(o)).ToArray());
+        if(translate&&(searching==null||githubWait!="")&&!busy)descriptions=TranslateItems(visibleOffers.Where(o=>NeedsDetails(o)).ToArray());
     }
     async Task RefreshMarket(){
         if(!CanDownload())return;
@@ -99,7 +99,7 @@ sealed partial class Main {
             original.Text=!English&&offer.Title!=offer.SourceText?offer.SourceText:"";
         }
         RefreshText();
-        if(offer.Origin!="Local"&&NeedsDetails(offer))w.Loaded+=async(_,_)=>{
+        if(NeedsDetails(offer))w.Loaded+=async(_,_)=>{
             await TranslateItems([offer]);
             if(w.IsVisible)RefreshText();
         };
@@ -120,7 +120,7 @@ sealed partial class Main {
             body.Children.Add(Labelled(pub.Bundle!=""?T("发布站点 · ZIP 下载后核对 SHA-256","Publisher ZIP · SHA-256 checked after download"):T($"发布站点 · {pub.Files.Length} 个文件，未提供整包校验值",$"Publisher · {pub.Files.Length} files, no archive digest"),src));
         }
         if(offer.Issue!="")body.Children.Add(Txt(offer.Issue,12,Gold,false,true));
-        if(!English&&!P.Translate&&offer.Origin!="Local"&&offer.Translation==""&&!offer.HasChinese)body.Children.Add(Btn(T("用 MyMemory 翻译公开简介","Translate public summary with MyMemory"),()=>{w.Tag="zh";w.Close();},"link").M(0,10));
+        if(!English&&(offer.SourceText!=""||offer.Origin=="skills.sh"))body.Children.Add(Btn(T("重新翻译公开简介","Retranslate public summary"),()=>{w.Tag="zh";w.Close();},"link").M(0,10));
         if(!offer.Supported)body.Children.Add(Txt(T("未提供可验证的仓库，请查看来源页面。","No verifiable repository. See source page."),13,Gold));
         w.Content=Dock(Badge(Maker(offer)+"   /   "+offer.Section,Blue).M(0,0,0,13),Scroll(body),GridOf("* a a",new Border(),Btn(T("关闭","Close"),w.Close).M(0,0,8),go).M(0,14)).M(22,20,22,20);
         var accept=w.ShowDialog();EndSearch();if(accept==true)_=PreviewOffer(offer);else if(w.Tag as string=="zh")_=TranslateItems([offer],true);else MarketRows();

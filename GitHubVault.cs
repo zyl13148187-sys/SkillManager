@@ -1,8 +1,8 @@
 namespace SkillManager;
 
 // A generic credential owned by this installation. Never read Git, gh or browser credentials.
-sealed class GitHubVault(string directory) {
-    readonly string target="SkillManager:GitHub:"+Convert.ToHexString(SHA256.HashData(
+sealed class GitHubVault(string directory,string service="GitHub") {
+    readonly string target="SkillManager:"+service+":"+Convert.ToHexString(SHA256.HashData(
         Encoding.UTF8.GetBytes(Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory)).ToUpperInvariant())))[..24];
     [StructLayout(LayoutKind.Sequential)]
     struct Credential{

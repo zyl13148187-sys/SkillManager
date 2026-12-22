@@ -18,6 +18,7 @@ static class Lang {
     public static bool Under(string path,string dir)=>Path.GetFullPath(path).StartsWith(Path.TrimEndingDirectorySeparator(Path.GetFullPath(dir))+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase);
 }
 class Meta {
+    public string TranslationSource {get;set;}="";
     public string InstalledFor {get;set;}="";
     public string PublisherId {get;set;}="";
     public string Origin {get;set;}="";
@@ -41,6 +42,12 @@ class Prefs {
     public Dictionary<string,string> CheckTimes {get;set;}=new();
     public List<Feed> Feeds {get;set;}=[];
     public bool Translate {get;set;}=true;
+    public bool AutoChinese {get;set;}=true;
+    public bool FallbackChinese {get;set;}=true;
+    public bool SendLocal {get;set;}
+    public int Translator {get;set;}
+    public string ChatEndpoint {get;set;}="https://api.deepseek.com";
+    public string ChatModel {get;set;}="deepseek-v4-flash";
     public bool TranslationDefault121 {get;set;}
     public Dictionary<string,string> Translations {get;set;}=new();
     public string CCPath {get;set;}=""; public bool En {get;set;}
@@ -113,7 +120,9 @@ class Entry {
     public bool Protected=>Kind==7&&M.InstalledFor==""||Kind is 3 or 4 || Nested || Linked || GitFolder;
     public bool CanToggle=>Paths.Any(p=>Under(p,Engine.UserSkills)||Under(p,Engine.AgentSkills)) || Kind==5;
     public string Category=>M.Tag!=""?M.Tag:Cats[Cat];
-    public string Info=>English && About!=""?About:M.Zh!=""?M.Zh:Zh;
+    public string ChineseInfo=>ChineseBooks.Valid(M.Zh)?M.Zh:Zh;
+    public bool MissingZh=>!ChineseBooks.Valid(ChineseInfo);
+    public string Info=>English && About!=""?About:ChineseInfo;
     public string State=>Reason switch{
         1=>T("可更新","Update"),2=>T("已锁定","Locked"),3=>T("已停用","Disabled"),4=>T("受保护","Protected"),
         5=>T("检查失败","Failed"),6=>Path.IsPathFullyQualified(M.Source)?T("副本一致","In sync"):T("已是最新","Current"),7=>T("已忽略","Ignored"),8=>T("未关联","Unlinked"),

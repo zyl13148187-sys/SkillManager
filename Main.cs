@@ -29,7 +29,7 @@ sealed partial class Main:Window {
                 marketPage=marketPage*(a.PreviousSize.Height<804?6:9)/PageSize;MarketRows();
             }
         };
-        Closed+=(_,_)=>StopReleaseChecks();
+        Closed+=(_,_)=>{StopReleaseChecks();wordsCts?.Cancel();};
         Closing+=(_,a)=>{if(busy||checking!=null){running?.Cancel();checking?.Cancel();a.Cancel=true;}else EndSearch();};
         PreviewKeyDown+=(_,a)=>{
             if(busy)return;
@@ -51,7 +51,7 @@ sealed partial class Main:Window {
         if(page==9)headActions.Content=MarketButtons();
         else if(page<6)headActions.Content=checking!=null?
             Btn(T("停止检查","Stop check"),()=>checking?.Cancel(),"danger","\uE71A"):
-            Row(Btn(T("刷新","Rescan"),()=>_=Reload(),"","\uE72C").M(0,0,9),Btn(T("检查更新","Check updates"),()=>_=CheckNet(),"main","\uE895"));
+            Row(ChineseButton(),Btn(T("刷新","Rescan"),()=>_=Reload(),"","\uE72C").M(0,0,9),Btn(T("检查更新","Check updates"),()=>_=CheckNet(),"main","\uE895"));
         else headActions.Content=null;
     }
     void Build(){
@@ -95,6 +95,7 @@ sealed partial class Main:Window {
         if(Width<1030){grid.Width=1120;grid.Height=735;Content=new Viewbox{Stretch=Stretch.Uniform,Child=grid};}
         else Content=grid;
         if(page<6)LibraryView();else if(page==9)MarketView();else ToolsPage();
+        QueueChinese();
     }
     public void Switch(bool en,bool dark){
         English=P.En=en;P.Dark=dark;core.Db.Save();Theme(dark);Basic(this);category=source=marketPage=0;Build();
@@ -116,7 +117,7 @@ sealed partial class Main:Window {
         if(category>catNames.Length)category=0;
         var filters=GridOf("* 157 164 150",Search(T("搜索名称、说明或来源","Search by name or source")),
             Combo([T("全部分类","All categories"),..catNames],category,i=>{category=i;RenderRows();}).M(10),
-            Combo([T("全部来源","All locations"),..Sources,"GitHub",T("本地更新源","Local source"),T("自建","Personal"),T("锁定","Locked"),T("受保护","Protected"),"WorkBuddy","Qoder","OpenAI","ClawHub","skills.sh"],source,i=>{source=i;RenderRows();}).M(10),
+            Combo([T("全部来源","All locations"),..Sources,"GitHub",T("本地更新源","Local source"),T("自建","Personal"),T("锁定","Locked"),T("受保护","Protected"),"WorkBuddy","Qoder","OpenAI","ClawHub","skills.sh",T("缺少中文介绍","Missing Chinese")],source,i=>{source=i;RenderRows();}).M(10),
             Combo(T("个人优先|最近修改|按来源|已勾选优先|名称排序","Personal first|Last modified|Location|Checked first|Name").Split('|'),sort,i=>{sort=i;RenderRows();}).M(10)).M(0,0,0,14);
         select=Tick("",false,b=>{foreach(var x in shown)x.Pick=b;RenderRows(true);});AutomationProperties.SetName(select,T("选择当前列表","Select visible"));
         counter=Caption("");
@@ -132,7 +133,7 @@ sealed partial class Main:Window {
     void RenderRows(bool retain=false,bool noJump=false){
         if(!retain||sort==3){
             var list=All.Where(e=>page switch{1=>e.Ready||e.Problem!=""||e.Remote!="",2=>Enabled(e),3=>e.Off,4=>e.Dup,5=>e.M.Source==""&&!e.M.Local&&!e.Protected,_=>true})
-                .Where(e=>(source switch {0=>true,8=>e.M.Source.StartsWith("https://github.com/",StringComparison.OrdinalIgnoreCase),9=>Path.IsPathFullyQualified(e.M.Source),10=>e.M.Local,11=>e.M.Locked,12=>e.Protected,13=>e.M.Provider=="WorkBuddy",14=>e.M.Provider.StartsWith("Qoder"),16=>e.M.Provider=="ClawHub",17=>e.M.Provider=="skills.sh",15=>e.M.Provider.StartsWith("OpenAI"),_=>source==e.Kind+1})&&
+                .Where(e=>(source switch {0=>true,8=>e.M.Source.StartsWith("https://github.com/",StringComparison.OrdinalIgnoreCase),9=>Path.IsPathFullyQualified(e.M.Source),10=>e.M.Local,11=>e.M.Locked,12=>e.Protected,13=>e.M.Provider=="WorkBuddy",14=>e.M.Provider.StartsWith("Qoder"),16=>e.M.Provider=="ClawHub",17=>e.M.Provider=="skills.sh",18=>e.MissingZh,15=>e.M.Provider.StartsWith("OpenAI"),_=>source==e.Kind+1})&&
                     (category==0||catNames[category-1]==e.Category)&&(search.Length==0||string.Join(' ',e.Name,e.Zh,e.About,e.M.Zh,e.M.Note,e.M.Provider,e.M.Origin,e.M.OriginEn,e.Location,e.Dir,e.M.Source,e.Category).Contains(search.Trim(),StringComparison.OrdinalIgnoreCase)));
             shown=(sort switch{1=>list.OrderByDescending(e=>e.Modified),2=>list.OrderBy(e=>e.Kind),3=>list.OrderByDescending(e=>e.Pick),4=>list.OrderBy(e=>e.Name),_=>list.OrderByDescending(e=>page==1&&e.Ready).ThenBy(e=>page==0&&e.Protected)}).ToList();
             counter.Text=T("技能","Skill")+"  ·  "+shown.Count;

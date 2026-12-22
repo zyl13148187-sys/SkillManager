@@ -120,8 +120,7 @@ sealed partial class Main {
             },"link","\uE72B").M(0,0,8),heading,Tick(T("隐藏仅查看","Hide view-only"),installableOnly,v=>{installableOnly=v;marketPage=0;MarketRows();}).M(6,0,18));
         visibleOffers=list.Skip(Math.Clamp(marketPage,0,Math.Max(0,(list.Length-1)/PageSize))*PageSize).Take(PageSize).ToList();
         foreach(var o in visibleOffers){
-            if(!o.HasChinese&&P.Translations.TryGetValue(o.Id,out var v))o.Translation=v;
-            if(P.Translations.TryGetValue("en|"+o.Id,out var en))o.EnglishSummary=en;
+            if(o.SourceText!=""&&core.Books.Find(o.Name,o.SourceText) is string value)o.Translation=value;
         }
         return list;
     }

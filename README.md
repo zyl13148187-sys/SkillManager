@@ -2,7 +2,7 @@
 
 在 Windows 上集中管理 Codex 等 AI 助手的技能。按 Agent 查看已安装的技能，核对来源和文件差异，只更新选中的项目。支持中文和英文界面。
 
-**[下载 Windows x64 免安装包](https://github.com/zyl13148187-sys/SkillManager/releases/download/v1.2.4/SkillManager-1.2.4-win-x64.zip)** · [发布记录](https://github.com/zyl13148187-sys/SkillManager/releases) · [使用说明](使用说明.md) · [构建与测试](BUILD.md)
+**[下载 Windows x64 免安装包](https://github.com/zyl13148187-sys/SkillManager/releases/download/v1.2.5/SkillManager-1.2.5-win-x64.zip)** · [发布记录](https://github.com/zyl13148187-sys/SkillManager/releases) · [使用说明](使用说明.md) · [构建与测试](BUILD.md)
 
 ## 开始使用
 
@@ -10,6 +10,16 @@
 2. 在「我的技能」左侧选择关联的 Agent，查看技能的功能、路径和来源。可以停用或重新启用技能。
 3. 进入「技能市场」，选择安装目标。搜索技能，点击「下载并预览」，检查文件和来源后再安装。
 4. 点击「检查更新」，在更新中心查看差异，勾选需要的项目，再点击「更新所选」。更新前程序会自动备份。若有本地修改，请先确认差异。
+
+## 中文介绍与翻译
+
+在「设置 → 中文介绍 → 翻译设置」点击「安装语言包」。首次下载约 120 MB，程序会从 Python、PyPI 和 Argos 的官方分发地址获取固定版本，逐包校验 SHA-256。安装后无需单独配置 Python 或 API 密钥。保留 Data 文件夹即可复用语言包和缓存。
+
+- 「我的技能」可按当前 Agent 补齐中文，来源下拉框可筛选「缺少中文介绍」。在设置中可一次补齐全部 Agent。
+- 双击技能可看原文、重新翻译或手动编辑。手工说明优先保留，原文变化时旧的自动译文不会用于新文本。英文界面优先显示原文。
+- 本机简介默认仅离线处理。市场公开简介默认允许使用 MyMemory 备用，可关闭。DeepSeek、OpenAI 及兼容接口为可选服务，启用前请核对地址、费用及隐私要求。
+
+The optional English-to-Chinese pack runs locally. Install it from **Settings → Chinese descriptions → Translation settings**. Cloud summaries are optional. Sending local descriptions to an online provider requires a separate opt-in. See [使用说明](使用说明.md) for setup and third-party notices.
 
 ## 检查软件更新
 
@@ -30,7 +40,7 @@ v1.2.4 起，程序会在启动后和运行期间每 6 小时检查 GitHub 最�
 
 ## English
 
-Skill Manager is a portable, bilingual Windows x64 desktop app for AI agent skills. Extract the [release ZIP](https://github.com/zyl13148187-sys/SkillManager/releases/tag/v1.2.4) to a writable folder and launch `SkillManager.exe`. Filter by agent, browse the offline catalog or search online, preview files before installation and apply selected updates with automatic backups.
+Skill Manager is a portable, bilingual Windows x64 desktop app for AI agent skills. Extract the [release ZIP](https://github.com/zyl13148187-sys/SkillManager/releases/tag/v1.2.5) to a writable folder and launch `SkillManager.exe`. Filter by agent, browse the offline catalog or search online, preview files before installation and apply selected updates with automatic backups.
 
 App updates are checked at startup and every six hours. Click **Download** to open the latest GitHub release in your default browser. Use **Settings → App updates** for manual checks or to turn off background checks.
 

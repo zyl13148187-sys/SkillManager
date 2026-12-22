@@ -6,13 +6,15 @@ static class Program {
         #if VERIFY_ORIGINS
         if(args.Contains("--verify-origins")){Engine.VerifyOrigins().GetAwaiter().GetResult();return 0;}
 #endif
+        bool language=args.Contains("--language-test")||args.Contains("--install-language")||args.Contains("--audit-chinese")||args.Contains("--fill-chinese");
         bool releaseTest=args.Contains("--release-test");
         bool qa=args.Contains("--qa"),net=args.Contains("--net-test"),market=args.Contains("--market-test"),online=args.Contains("--online-test"),sites=args.Contains("--sites-test"),gitTest=args.Contains("--github-test"),awesome=args.Contains("--awesome-test");
         string root=AppContext.BaseDirectory;
         string test=Path.Combine(root,"QA");
         try{
-            if(qa||net||market||online||sites||gitTest||awesome||releaseTest){
+            if(qa||net||market||online||sites||gitTest||awesome||releaseTest||language){
                 Directory.CreateDirectory(test);
+                if(language)return Tests.Language(args,root,test).GetAwaiter().GetResult();
                 if(releaseTest){Tests.ReleaseCheck(test,args.Contains("--live-release")).GetAwaiter().GetResult();return 0;}
                 if(awesome){Tests.Awesome(test).GetAwaiter().GetResult();return 0;}
                 if(gitTest){Tests.GitHub(test,args.Contains("--vault-test")).GetAwaiter().GetResult();return 0;}
@@ -27,6 +29,10 @@ static class Program {
             var app=new Application();
             if(qa)root=Path.Combine(test,Guid.NewGuid().ToString("N"));
             using var core=new Engine(root);
+            if(qa&&args.Contains("--qa-pack")){
+                core.Books.Offline.Install(Path.Combine(AppContext.BaseDirectory,"archives"),null,default).GetAwaiter().GetResult();
+                core.P.FallbackChinese=false;
+            }
             app.DispatcherUnhandledException+=(_,e)=>{
                 core.Log(e.Exception.ToString());
                 if(qa){File.WriteAllText(Path.Combine(test,"error.log"),e.Exception.ToString());app.Shutdown(2);}
@@ -52,7 +58,7 @@ static class Program {
             if(qa){window.ShowInTaskbar=false;window.Left=-6000;window.Top=-6000;window.WindowStartupLocation=WindowStartupLocation.Manual;window.ShowActivated=false;}
             return app.Run(window);
         }catch(Exception ex){
-            if(qa||net||market||online||sites||gitTest||awesome||releaseTest)File.WriteAllText(Path.Combine(test,"error.log"),ex.ToString());
+            if(qa||net||market||online||sites||gitTest||awesome||releaseTest||language)File.WriteAllText(Path.Combine(test,"error.log"),ex.ToString());
             else MessageBox.Show(ex.Message,"Skill Manager");
             return 2;
         }
@@ -69,6 +75,12 @@ sealed partial class Main {
             var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(screen));using var file=File.Create(Path.Combine(folder,name+".png"));png.Save(file);
         }
         await Shot("zh");
+        await Dispatcher.InvokeAsync(()=>{},DispatcherPriority.ApplicationIdle);
+        Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>{
+            var w=OwnedWindows.Cast<Window>().Last();ShotWindow(w,Path.Combine(folder,"translation-settings.png"));w.Close();
+        }));
+        TranslationDialog();
+        await DescriptionUiTrial(folder);
         await ReleaseTrial(folder,Shot);
         File.WriteAllLines(Path.Combine(folder,"scope.txt"),new[]{"Unique directories "+core.All.Count,"Read errors "+core.Errors}
             .Concat(core.All.SelectMany(e=>e.Agents).Distinct().Order().Select(a=>a+"  "+core.Scope(a).Count+" / "+core.Checkable(a).Count+" linked")));
